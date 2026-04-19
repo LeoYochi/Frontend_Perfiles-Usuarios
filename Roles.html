@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Roles</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="brand">
+            <img src="image/leo.png" alt="Logo">
+            Sistema de Usuarios
+        </div>
+        <div class="nav-links">
+            <a href="ListaPerfiles.html">Perfiles</a>
+            <a href="Direcciones.html" class="admin-only">Direcciones</a>
+            <a href="Roles.html" class="admin-only">Roles</a>
+            <a href="UsuariosRoles.html" class="admin-only">Usuarios y Roles</a>
+            <span id="userInfo" class="user-info"></span>
+            <a href="Login.html" class="logout-btn" onclick="logout()">Cerrar Sesión</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="card">
+            <h2>Gestión de Roles</h2>
+            
+            <div class="search-container">
+                <input type="text" id="searchRol" placeholder="Buscar por nombre..." oninput="filterRoles()">
+            </div>
+
+            <button class="btn-add admin-only" onclick="showModal()" style="margin-bottom: 15px;">+ Nuevo Rol</button>
+
+            <div class="loading" id="loading">Cargando...</div>
+            
+            <div class="table-container">
+                <table id="tablaRoles" style="display: none;">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Valor</th>
+                            <th>Descripción</th>
+                            <th class="admin-only">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbodyRoles"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div id="rolModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Nuevo Rol</h3>
+                <span class="close" onclick="closeModal()">&times;</span>
+            </div>
+            <form id="rolForm">
+                <input type="hidden" id="rolId">
+                <div class="form-group-full">
+                    <label>Valor (nombre):</label>
+                    <input type="text" id="strValor" required>
+                </div>
+                <div class="form-group-full">
+                    <label>Descripción:</label>
+                    <input type="text" id="strDescripcion" required>
+                </div>
+                <div class="btn-group">
+                    <button type="submit" class="btn-submit">Guardar</button>
+                    <button type="button" class="btn-cancel" onclick="closeModal()">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script>
+        if (!requireAdmin()) throw new Error('Acceso denegado');
+    </script>
+    <script src="js/roles.js"></script>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Usuarios y Roles</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="brand">
+            <img src="image/leo.png" alt="Logo">
+            Sistema de Usuarios
+        </div>
+        <div class="nav-links">
+            <a href="ListaPerfiles.html">Perfiles</a>
+            <a href="Direcciones.html" class="admin-only">Direcciones</a>
+            <a href="Roles.html" class="admin-only">Roles</a>
+            <a href="UsuariosRoles.html" class="admin-only">Usuarios y Roles</a>
+            <span id="userInfo" class="user-info"></span>
+            <a href="Login.html" class="logout-btn" onclick="logout()">Cerrar Sesión</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="card admin-only">
+            <h2>Crear Usuario con Roles</h2>
+            
+            <form id="usuarioForm" class="form-container">
+                <div class="form-group-full">
+                    <label>Username:</label>
+                    <input type="text" id="username" required>
+                </div>
+                <div class="form-group-full">
+                    <label>Password:</label>
+                    <input type="password" id="password" required>
+                </div>
+
+                <h3 style="margin: 20px 0 15px; color: #667eea;">Seleccionar Roles</h3>
+                <div class="roles-list" id="rolesList">
+                    <div class="loading">Cargando roles...</div>
+                </div>
+
+                <div class="btn-group">
+                    <button type="submit" class="btn-submit">Crear Usuario</button>
+                    <button type="button" class="btn-cancel" onclick="resetForm()">Limpiar</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="card">
+            <h2>Usuarios Existentes</h2>
+            <div class="search-container">
+                <input type="text" id="searchUsuarios" placeholder="Buscar por username..." oninput="filterUsuarios()">
+            </div>
+            <div class="loading" id="loadingUsuarios">Cargando...</div>
+            <div class="table-container">
+                <table id="tablaUsuarios" style="display: none;">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Username</th>
+                            <th>Suspendido</th>
+                            <th>Roles</th>
+                            <th class="admin-only">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbodyUsuarios"></tbody>
+                </table>
+            </div>
+    </div>
+
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Editar Usuario</h3>
+                <span class="close" onclick="closeEditModal()">&times;</span>
+            </div>
+            <form id="editUsuarioForm">
+                <input type="hidden" id="editUsuarioId">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Username:</label>
+                        <input type="text" id="editUsername" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Estado:</label>
+                        <select id="editSuspendido">
+                            <option value="false">Activo</option>
+                            <option value="true">Suspendido</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <h4 style="margin: 20px 0 15px; color: #667eea;">Roles Asignados</h4>
+                <div id="editRolesList" class="roles-list" style="max-height: 150px; overflow-y: auto;">
+                    <div class="loading">Cargando roles...</div>
+                </div>
+                
+                <div class="form-row" style="margin-top: 15px;">
+                    <div class="form-group-full">
+                        <label>Agregar Nuevo Rol:</label>
+                        <select id="editAddRol">
+                            <option value="">-- Seleccionar --</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="btn-group">
+                    <button type="submit" class="btn-submit">Guardar Cambios</button>
+                    <button type="button" class="btn-cancel" onclick="closeEditModal()">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script>
+        if (!requireAdmin()) throw new Error('Acceso denegado');
+    </script>
+    <script src="js/usuariosRoles.js"></script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Direcciones</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="brand">
+            <img src="image/leo.png" alt="Logo">
+            Sistema de Usuarios
+        </div>
+        <div class="nav-links">
+            <a href="ListaPerfiles.html">Perfiles</a>
+            <a href="Direcciones.html" class="admin-only">Direcciones</a>
+            <a href="Roles.html" class="admin-only">Roles</a>
+            <a href="UsuariosRoles.html" class="admin-only">Usuarios y Roles</a>
+            <span id="userInfo" class="user-info"></span>
+            <a href="Login.html" class="logout-btn" onclick="logout()">Cerrar Sesión</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="card">
+            <h2>Gestión de Direcciones</h2>
+            
+            <button class="btn-add admin-only" onclick="showModal()" style="margin-bottom: 15px;">+ Nueva Dirección</button>
+
+            <div class="search-box">
+                <input type="text" id="buscador" class="search-input" placeholder="Buscar por colonia, municipio o calle..." oninput="filtrar_direcciones()">
+            </div>
+
+            <div class="loading" id="loading">Cargando...</div>
+            
+            <div class="table-container">
+                <table id="tablaDirecciones" style="display: none;">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Calle</th>
+                            <th>Colonia</th>
+                            <th>No. Interior</th>
+                            <th>No. Exterior</th>
+                            <th>Municipio</th>
+                            <th>Perfil Usuario</th>
+                            <th class="admin-only">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbodyDirecciones"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div id="direccionModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Nueva Dirección</h3>
+                <span class="close" onclick="closeModal()">&times;</span>
+            </div>
+            <form id="direccionForm">
+                <input type="hidden" id="direccionId">
+                <div class="form-group-full">
+                    <label>Calle:</label>
+                    <input type="text" id="calle" required>
+                </div>
+                <div class="form-group-full">
+                    <label>Colonia:</label>
+                    <input type="text" id="colonia" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group-full">
+                        <label>No. Interior:</label>
+                        <input type="text" id="numInterior">
+                    </div>
+                    <div class="form-group-full">
+                        <label>No. Exterior:</label>
+                        <input type="text" id="numExterior">
+                    </div>
+                </div>
+                <div class="form-group-full">
+                    <label>Municipio:</label>
+                    <input type="text" id="municipio" required>
+                </div>
+                <div class="form-group-full">
+                    <label>Perfil Usuario:</label>
+                    <select id="idPerfilUsuario" required>
+                        <option value="">-- Seleccionar --</option>
+                    </select>
+                </div>
+                <div class="btn-group">
+                    <button type="submit" class="btn-submit">Guardar</button>
+                    <button type="button" class="btn-cancel" onclick="closeModal()">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script>
+        if (!requireAdmin()) throw new Error('Acceso denegado');
+    </script>
+    <script src="js/direcciones.js"></script>
+</body>
+</html>

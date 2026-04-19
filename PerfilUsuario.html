@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Perfil de Usuario</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="brand">
+            <img src="image/leo.png" alt="Logo">
+            Sistema de Usuarios
+        </div>
+        <div class="nav-links">
+            <a href="ListaPerfiles.html">Perfiles</a>
+            <a href="Direcciones.html" class="admin-only">Direcciones</a>
+            <a href="Roles.html" class="admin-only">Roles</a>
+            <a href="UsuariosRoles.html" class="admin-only">Usuarios y Roles</a>
+            <span id="userInfo" class="user-info"></span>
+            <a href="Login.html" class="logout-btn" onclick="logout()">Cerrar Sesión</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="card">
+            <h2 id="pageTitle">Nuevo Perfil de Usuario</h2>
+            
+            <form id="perfilForm" class="form-container">
+                <input type="hidden" id="perfilId">
+                <input type="hidden" id="direccionId">
+                <input type="hidden" id="telefonoId">
+                
+                <div class="form-row">
+                    <div class="form-group-full">
+                        <label>Nombre:</label>
+                        <input type="text" id="nombre" required>
+                    </div>
+                    <div class="form-group-full">
+                        <label>Apellido Paterno:</label>
+                        <input type="text" id="apellidoPaterno" required>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group-full">
+                        <label>Apellido Materno:</label>
+                        <input type="text" id="apellidoMaterno" required>
+                    </div>
+                    <div class="form-group-full">
+                        <label>Fecha de Nacimiento:</label>
+                        <input type="date" id="fechaNacimiento" required>
+                    </div>
+                </div>
+
+                <div class="form-group-full">
+                    <label>RFC:</label>
+                    <input type="text" id="rfc" required maxlength="13">
+                </div>
+
+                <div class="form-group-full">
+                    <label>Usuario:</label>
+                    <select id="idUsuario" required>
+                        <option value="">-- Seleccionar Usuario --</option>
+                    </select>
+                </div>
+
+                <hr style="margin: 20px 0; border: 1px solid #ddd;">
+
+                <h3 style="margin-bottom: 15px; color: #667eea;">Dirección</h3>
+                
+                <div class="form-row">
+                    <div class="form-group-full">
+                        <label>Calle:</label>
+                        <input type="text" id="calle">
+                    </div>
+                    <div class="form-group-full">
+                        <label>Colonia:</label>
+                        <input type="text" id="colonia">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group-full">
+                        <label>No. Interior:</label>
+                        <input type="text" id="numInterior">
+                    </div>
+                    <div class="form-group-full">
+                        <label>No. Exterior:</label>
+                        <input type="text" id="numExterior">
+                    </div>
+                </div>
+
+                <div class="form-group-full">
+                    <label>Municipio:</label>
+                    <input type="text" id="municipio">
+                </div>
+
+                <hr style="margin: 20px 0; border: 1px solid #ddd;">
+
+                <h3 style="margin-bottom: 15px; color: #667eea;">Teléfono</h3>
+
+                <div class="form-row">
+                    <div class="form-group-full">
+                        <label>Celular:</label>
+                        <input type="tel" id="celular">
+                    </div>
+                    <div class="form-group-full">
+                        <label>Teléfono Casa:</label>
+                        <input type="tel" id="telefonoCasa">
+                    </div>
+                </div>
+
+                <div class="form-group-full">
+                    <label>Teléfono Oficina:</label>
+                    <input type="tel" id="telefonoOficina">
+                </div>
+
+                <div class="btn-group">
+                    <button type="submit" class="btn-submit">Guardar Perfil</button>
+                    <button type="button" class="btn-cancel" onclick="window.location.href='ListaPerfiles.html'">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="viewModal" class="modal">
+        <div class="modal-content" style="max-width: 600px;">
+            <div class="modal-header">
+                <h3>Detalle del Perfil</h3>
+                <span class="close" onclick="closeViewModal()">&times;</span>
+            </div>
+            <div id="perfilDetalle"></div>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script>
+        initAuth();
+    </script>
+    <script src="js/perfilUsuario.js"></script>
+</body>
+</html>
